@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Analysing…</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+  <meta http-equiv="refresh"
+        th:if="${status == 'IN_PROGRESS'}"
+        th:content="'5;url=/report/' + ${incidentNumber}"/>
+</head>
+<body>
+<header class="top-bar">
+  <div class="brand">
+    <a th:href="@{/}" class="back-link">← New Analysis</a>
+  </div>
+  <span class="brand-name">AI Incident Agent</span>
+</header>
+<main class="container">
+  <section class="card" style="text-align:center;padding:3rem;">
+    <div th:if="${status == 'IN_PROGRESS'}">
+      <div class="spinner" style="margin:0 auto 1.5rem;width:36px;height:36px;border-width:3px;"></div>
+      <h2>Analysing incident <span th:text="${incidentNumber}"></span></h2>
+      <p style="color:#6b7280;margin-top:.5rem;">
+        Fetching ticket · Running code search · Calling Ollama LLM…<br/>
+        This page will refresh automatically.
+      </p>
+    </div>
+    <div th:if="${status == 'NOT_FOUND'}">
+      <h2>No job found for <span th:text="${incidentNumber}"></span></h2>
+      <p><a th:href="@{/}">Start a new analysis</a></p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

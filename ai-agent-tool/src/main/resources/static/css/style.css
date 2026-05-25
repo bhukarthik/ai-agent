@@ -1,0 +1,172 @@
+/* ── Reset & base ──────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  background: #f3f4f6;
+  color: #1f2937;
+  min-height: 100vh;
+}
+
+/* ── Top bar ───────────────────────────────────────────────────────────────── */
+.top-bar {
+  background: #1e293b;
+  color: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  height: 52px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-icon { font-size: 20px; }
+.brand-name { font-size: 15px; font-weight: 600; letter-spacing: .02em; }
+
+.health-badge { font-size: 12px; padding: 3px 10px; border-radius: 999px; font-weight: 500; }
+.health-badge.ok   { background: #166534; color: #bbf7d0; }
+.health-badge.warn { background: #7c2d12; color: #fed7aa; }
+
+.back-link { color: #94a3b8; text-decoration: none; font-size: 13px; }
+.back-link:hover { color: #f8fafc; }
+
+/* ── Layout ────────────────────────────────────────────────────────────────── */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+@media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+
+/* ── Cards ─────────────────────────────────────────────────────────────────── */
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1.5rem;
+  border: 1px solid #e5e7eb;
+}
+
+.card-accent-green { border-left: 4px solid #16a34a; }
+.card-accent-red   { border-left: 4px solid #dc2626; }
+
+.intro-card h1 { font-size: 1.4rem; font-weight: 700; margin-bottom: .5rem; color: #111827; }
+.intro-card p  { color: #6b7280; }
+
+/* ── Form ──────────────────────────────────────────────────────────────────── */
+.form-card { display: flex; flex-direction: column; gap: 1.75rem; }
+
+.form-section { display: flex; flex-direction: column; gap: .75rem; }
+.form-section h2 {
+  font-size: .85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #6b7280;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: .4rem;
+}
+
+.field { display: flex; flex-direction: column; gap: .35rem; }
+.field label { font-size: 13px; font-weight: 500; color: #374151; }
+.field .hint  { font-size: 11.5px; color: #9ca3af; }
+.required     { color: #ef4444; }
+
+input[type=text], input[type=file], textarea {
+  width: 100%;
+  padding: .55rem .75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #111827;
+  background: #fafafa;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+input[type=text]:focus, textarea:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99,102,241,.15);
+  background: #fff;
+}
+
+textarea { resize: vertical; }
+
+/* ── Buttons / actions ─────────────────────────────────────────────────────── */
+.form-actions { display: flex; align-items: center; gap: 1rem; padding-top: .5rem; }
+
+.btn-primary {
+  background: #4f46e5;
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: .65rem 1.6rem;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s;
+}
+.btn-primary:hover    { background: #4338ca; }
+.btn-primary:disabled { background: #9ca3af; cursor: not-allowed; }
+
+/* ── Spinner ───────────────────────────────────────────────────────────────── */
+.spinner {
+  width: 20px; height: 20px;
+  border: 2.5px solid #e5e7eb;
+  border-top-color: #4f46e5;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.hidden { display: none !important; }
+
+.status-msg { font-size: 13px; color: #6b7280; }
+.status-msg.error { color: #dc2626; }
+
+/* ── Report page ───────────────────────────────────────────────────────────── */
+.report-header { background: #1e293b; color: #f8fafc; border: none; }
+.report-header h1 { font-size: 1.35rem; font-weight: 700; margin-top: .75rem; }
+
+.report-meta { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.incident-badge {
+  background: #4f46e5; color: #fff;
+  padding: 3px 10px; border-radius: 999px;
+  font-size: 13px; font-weight: 700;
+}
+.meta-small { font-size: 12px; color: #94a3b8; }
+
+.card h2 { font-size: 1rem; font-weight: 700; color: #111827; margin-bottom: .75rem; }
+.card h3 { font-size: .9rem; font-weight: 600; color: #374151; margin: 1rem 0 .5rem; }
+
+.prose { color: #374151; white-space: pre-wrap; }
+
+.log-block {
+  background: #0f172a;
+  color: #94a3b8;
+  font-family: "Fira Code", "Courier New", monospace;
+  font-size: 12px;
+  padding: 1rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ── Alert ─────────────────────────────────────────────────────────────────── */
+.alert { border-radius: 6px; padding: .75rem 1rem; font-size: 13px; margin-top: 1rem; }
+.alert ul { margin: .4rem 0 0 1.25rem; }
+.alert-warn { background: #fef3c7; border: 1px solid #fcd34d; color: #92400e; }

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Incident Agent</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="brand">
+    <span class="brand-icon">⚙</span>
+    <span class="brand-name">AI Incident Agent</span>
+  </div>
+  <span class="health-badge" th:classappend="${ollamaHealthy} ? 'ok' : 'warn'">
+    <span th:text="${ollamaHealthy} ? '● Ollama connected' : '⚠ Ollama offline'"></span>
+  </span>
+</header>
+
+<main class="container">
+
+  <section class="card intro-card">
+    <h1>Incident Analysis Agent</h1>
+    <p>Provide a ServiceNow incident number and optional supporting data.
+       The agent will fetch the ticket, analyse code, logs, and DB data,
+       then produce a structured root-cause report and update the ticket automatically.</p>
+  </section>
+
+  <form id="analysisForm" class="card form-card"
+        enctype="multipart/form-data" novalidate>
+
+    <!-- ── Incident ── -->
+    <div class="form-section">
+      <h2>ServiceNow Incident</h2>
+      <div class="field">
+        <label for="incidentNumber">Incident Number <span class="required">*</span></label>
+        <input type="text" id="incidentNumber" name="incidentNumber"
+               placeholder="INC0012345" required/>
+      </div>
+    </div>
+
+    <!-- ── GitHub ── -->
+    <div class="form-section">
+      <h2>GitHub Code Context</h2>
+      <div class="field">
+        <label for="githubBranch">Branch (default: main)</label>
+        <input type="text" id="githubBranch" name="githubBranch" placeholder="main"/>
+      </div>
+      <div class="field">
+        <label for="codeFilePaths">Specific file paths to include (comma-separated, optional)</label>
+        <input type="text" id="codeFilePaths" name="codeFilePaths"
+               placeholder="src/screens/HomeScreen.js, com/app/service/OrderService.java"/>
+        <span class="hint">Leave blank to let the agent search by incident keywords</span>
+      </div>
+    </div>
+
+    <!-- ── Logs ── -->
+    <div class="form-section">
+      <h2>Application Logs</h2>
+      <div class="field">
+        <label for="logFiles">Upload log file(s) (.log, .txt)</label>
+        <input type="file" id="logFiles" name="logFiles"
+               accept=".log,.txt,.out" multiple/>
+        <span class="hint">The agent extracts ERROR, EXCEPTION, WARN lines automatically</span>
+      </div>
+    </div>
+
+    <!-- ── Database ── -->
+    <div class="form-section">
+      <h2>Database Context</h2>
+      <div class="field">
+        <label for="dbQueryResult">Paste query results (optional)</label>
+        <textarea id="dbQueryResult" name="dbQueryResult" rows="5"
+                  placeholder="Paste the output of a relevant DB query here..."></textarea>
+      </div>
+    </div>
+
+    <!-- ── Wireframe ── -->
+    <div class="form-section">
+      <h2>Wireframe / Screenshot</h2>
+      <div class="field">
+        <label for="wireframe">Upload wireframe or bug screenshot (optional)</label>
+        <input type="file" id="wireframe" name="wireframe"
+               accept="image/*,.pdf"/>
+      </div>
+    </div>
+
+    <!-- ── Submit ── -->
+    <div class="form-actions">
+      <button type="submit" id="submitBtn" class="btn-primary">
+        Run Analysis
+      </button>
+      <span id="spinner" class="spinner hidden"></span>
+      <span id="statusMsg" class="status-msg"></span>
+    </div>
+
+  </form>
+
+</main>
+
+<script th:src="@{/js/agent.js}"></script>
+</body>
+</html>

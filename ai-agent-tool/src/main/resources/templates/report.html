@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title th:text="'Report — ' + ${report.incidentNumber}">Report</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="brand">
+    <a th:href="@{/}" class="back-link">← New Analysis</a>
+  </div>
+  <span class="brand-name">AI Incident Agent</span>
+</header>
+
+<main class="container">
+
+  <!-- ── Incident header ── -->
+  <section class="card report-header">
+    <div class="report-meta">
+      <span class="incident-badge" th:text="${report.incidentNumber}"></span>
+      <span class="meta-small">
+        Generated <span th:text="${#temporals.format(report.generatedAt,'dd MMM yyyy HH:mm')}"></span>
+        · Model: <span th:text="${report.llmModel}"></span>
+      </span>
+    </div>
+    <h1 th:text="${report.incidentSummary}">Incident Summary</h1>
+
+    <!-- Missing info banner -->
+    <div class="alert alert-warn"
+         th:if="${report.missingInformation != null and !report.missingInformation.empty}">
+      <strong>⚠ Missing information</strong> — the following fields were absent from the ticket
+      <span th:if="${report.missingInfoPostedToSnow}"> (work note posted to ServiceNow)</span>:
+      <ul>
+        <li th:each="item : ${report.missingInformation}" th:text="${item}"></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── Expected vs Actual ── -->
+  <div class="two-col">
+    <section class="card">
+      <h2>✓ Expected Behavior</h2>
+      <p th:text="${report.expectedBehavior}"></p>
+    </section>
+    <section class="card card-accent-red">
+      <h2>✗ Actual Behavior</h2>
+      <p th:text="${report.actualBehavior}"></p>
+    </section>
+  </div>
+
+  <!-- ── Root Cause ── -->
+  <section class="card">
+    <h2>Root Cause Analysis</h2>
+    <div class="prose" th:utext="${#strings.replace(report.rootCauseSummary, T(java.lang.System).lineSeparator(), '&lt;br/&gt;')}"></div>
+  </section>
+
+  <!-- ── Recommendation ── -->
+  <section class="card card-accent-green">
+    <h2>Recommendation</h2>
+    <div class="prose" th:text="${report.recommendation}"></div>
+  </section>
+
+  <!-- ── Workaround ── -->
+  <section class="card" th:if="${!#strings.isEmpty(report.workaround)}">
+    <h2>Workaround</h2>
+    <div class="prose" th:text="${report.workaround}"></div>
+  </section>
+
+  <!-- ── Supporting evidence ── -->
+  <section class="card">
+    <h2>Evidence Used</h2>
+
+    <div th:if="${!report.relevantCodeFiles.empty}">
+      <h3>Code files reviewed</h3>
+      <ul>
+        <li th:each="f : ${report.relevantCodeFiles}" th:text="${f}"></li>
+      </ul>
+    </div>
+
+    <div th:if="${!report.relevantLogExcerpts.empty}">
+      <h3>Log highlights</h3>
+      <pre class="log-block"><span th:each="line : ${report.relevantLogExcerpts}"
+           th:text="${line + '\n'}"></span></pre>
+    </div>
+
+    <div th:if="${report.dbQueryResult != null and !#strings.isEmpty(report.dbQueryResult)}">
+      <h3>DB query result</h3>
+      <pre class="log-block" th:text="${report.dbQueryResult}"></pre>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>
